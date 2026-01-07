@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Alert & Support System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <!-- Leaflet CSS (CDNJS) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-dark text-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-secondary-dark border-bottom border-secondary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <span class="text-info">GEO</span>INTEL <span class="badge bg-danger">ALERT</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reports">Reports</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#map-section">Map</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#analytics">Analytics</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#facts">Facts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning" href="/admin">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="py-5 text-center hero-bg">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Real-time Disaster Alerts & Community Support</h1>
+            <p class="lead text-secondary-light">Authorized Intelligence for Global Safety</p>
+        </div>
+    </header>
+
+    <!-- Reports & News -->
+    <div class="container my-5" id="reports">
+        <div class="row g-4">
+            <!-- Verified Reports (Left) -->
+            <div class="col-lg-8">
+                <div class="card bg-darker border-secondary h-100">
+                    <div
+                        class="card-header bg-transparent border-secondary d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 text-info"><i class="bi bi-shield-check"></i> Latest Verified Reports</h5>
+                        <span class="badge bg-success">Live</span>
+                    </div>
+                    <div class="card-body" id="verified-reports-container">
+                        <!-- Content populated via JS -->
+                        <div class="csv-spinner text-center py-4">Loading reports...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News (Right) -->
+            <div class="col-lg-4" id="news">
+                <div class="card bg-darker border-secondary h-100">
+                    <div class="card-header bg-transparent border-secondary">
+                        <h5 class="mb-0 text-primary">Disaster News Wire</h5>
+                    </div>
+                    <div class="card-body" id="news-container">
+                        <!-- Content populated via JS -->
+                        <div class="csv-spinner text-center py-4">Loading news...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Section -->
+    <section id="map-section" class="position-relative">
+        <div id="map" style="height: 600px; width: 100%;"></div>
+        <div class="map-overlay-legend p-3 bg-dark-transparent rounded">
+            <h6 class="text-white mb-2">Severity Levels</h6>
+            <div class="d-flex align-items-center mb-1"><span class="dot bg-danger"></span> <small>High</small></div>
+            <div class="d-flex align-items-center mb-1"><span class="dot bg-warning"></span> <small>Medium</small></div>
+            <div class="d-flex align-items-center"><span class="dot bg-info"></span> <small>Low</small></div>
+            <hr class="border-secondary my-2">
+            <div class="d-flex align-items-center"><span class="dot border border-white dashed"></span>
+                <small>Unverified</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <div class="container my-5" id="analytics">
+        <h2 class="text-center mb-4 text-secondary-light">Strategic Analytics</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card bg-darker border-secondary">
+                    <div class="card-body">
+                        <h6 class="text-white">Frequency</h6>
+                        <canvas id="freqChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-darker border-secondary">
+                    <div class="card-body">
+                        <h6 class="text-white">Severity Dist.</h6>
+                        <canvas id="severityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-darker border-secondary">
+                    <div class="card-body">
+                        <h6 class="text-white">Regional Impact</h6>
+                        <!-- Placeholder for region viz -->
+                        <div class="d-flex justify-content-center align-items-center h-100" style="min-height: 150px;">
+                            <h3 class="text-info" id="region-stat">--</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-darker border-secondary">
+                    <div class="card-body text-center">
+                        <h6 class="text-white">AI Risk Probability</h6>
+                        <div class="gauge-container mt-3">
+                            <h2 class="display-4 text-danger fw-bold" id="risk-val">0%</h2>
+                            <small class="text-light" id="risk-txt">--</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-3">
+            <small class="text-white-50 fst-italic">“Predictions indicate trends, not exact future disasters.”</small>
+        </div>
+    </div>
+
+    <!-- Facts Section -->
+    <div class="container my-5" id="facts">
+        <h3 class="mb-4 border-start border-4 border-info ps-3 text-white">Disaster Facts</h3>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 rounded bg-secondary-dark border border-secondary">
+                    <h5 class="text-white">🌊 Floods</h5>
+                    <p class="text-light small">Floods are the most frequent type of natural disaster and occur when an
+                        overflow of water submerges land that is usually dry.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded bg-secondary-dark border border-secondary">
+                    <h5 class="text-white">🌋 Earthquakes</h5>
+                    <p class="text-light small">Contrary to myth, "earthquake weather" does not exist. Earthquakes can
+                        happen in any weather, at any time of year.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded bg-secondary-dark border border-secondary">
+                    <h5 class="text-white">🔥 Wildfires</h5>
+                    <p class="text-light small">90% of wildland fires in the United States are caused by humans.
+                        Campfires left unattended, debris burning, and arson are top causes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-4 mt-5 border-top border-secondary">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">AI-Powered Disaster Alert System &copy; 2026</p>
+            <small class="text-muted d-block mb-2">“Admin decisions override AI. Predictions indicate trends, not exact
+                future disasters.”</small>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="/static/js/main.js?v=2"></script>
+</body>
+
+</html>

@@ -1,0 +1,105 @@
+:root {
+    --bg-dark: #0f1115;
+    --bg-panel: #161920;
+    --bg-panel-hover: #1c2029;
+    --text-main: #e0e6ed;
+    --text-muted: #94a3b8;
+    --accent-blue: #0ea5e9;
+    --severity-high: #ef4444;
+    --severity-medium: #f97316;
+    --severity-low: #3b82f6;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Roboto', sans-serif;
+}
+
+.bg-secondary-dark {
+    background-color: #1a1d24 !important;
+}
+
+.bg-darker {
+    background-color: var(--bg-panel);
+}
+
+.text-secondary-light {
+    color: #cbd5e1 !important;
+}
+
+/* Navbar */
+.navbar {
+    backdrop-filter: blur(10px);
+    opacity: 0.95;
+    background-color: rgba(15, 17, 21, 0.9) !important;
+}
+
+/* Map */
+#map {
+    z-index: 1;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    min-height: 600px;
+}
+
+.map-overlay-legend {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    width: 150px;
+    border: 1px solid #333;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.dashed {
+    border-style: dashed !important;
+    background: transparent !important;
+}
+
+/* Cards */
+.card {
+    background-color: var(--bg-panel);
+    border: 1px solid #2d3748;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    border-color: #4a5568;
+}
+
+/* Hero */
+.hero-bg {
+    background: linear-gradient(to bottom, rgba(15, 17, 21, 0.8), var(--bg-dark)), url('https://source.unsplash.com/1600x900/?earth,satellite') no-repeat center center/cover;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Utility */
+.text-info {
+    color: var(--accent-blue) !important;
+}
+
+.bg-info {
+    background-color: var(--accent-blue) !important;
+}
+
+.bg-danger {
+    background-color: var(--severity-high) !important;
+}
+
+.bg-warning {
+    background-color: var(--severity-medium) !important;
+}
